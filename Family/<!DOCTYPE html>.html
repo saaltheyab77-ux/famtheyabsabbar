@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شجرة عائلة آل ذياب</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 500px; /* ليناسب عرض الجوال */
+            height: 90vh;
+            background-color: #a3c19e; /* اللون الأخضر القريب من الصور */
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .design-section {
+            display: none; /* إخفاء جميع الصفحات افتراضياً */
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .active {
+            display: block; /* إظهار الصفحة النشطة فقط */
+        }
+
+        .page-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* للحفاظ على أبعاد الصورة */
+        }
+
+        /* تنسيق الأزرار الشفافة فوق الصور */
+        .btn-overlay {
+            position: absolute;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1); /* شفاف جداً */
+            border: none;
+            color: transparent;
+        }
+
+        /* أماكن الأزرار التقريبية - يمكنك تعديلها حسب مقاس صورك */
+        .next-btn { bottom: 10%; left: 50%; transform: translateX(-50%); width: 80px; height: 40px; }
+        .back-btn { bottom: 10%; left: 50%; transform: translateX(-50%); width: 80px; height: 40px; }
+
+        /* أزرار الأسماء في الصفحة الثالثة (تصميم تقريبي) */
+        .name-link {
+            position: absolute;
+            width: 40%;
+            height: 25%;
+            /* background: rgba(255,0,0,0.2); */ /* امسح التعليق لرؤية أماكن الضغط */
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+
+    <div id="design1" class="design-section active">
+        <img src="design1.png" class="page-img" alt="Page 1">
+        <button class="btn-overlay next-btn" onclick="showPage('design2')">Next</button>
+    </div>
+
+    <div id="design2" class="design-section">
+        <img src="design2.png" class="page-img" alt="Page 2">
+        <button class="btn-overlay next-btn" onclick="showPage('design3')">Next</button>
+    </div>
+
+    <div id="design3" class="design-section">
+        <img src="design3.png" class="page-img" alt="Page 3">
+        <div class="name-link" style="top: 10%; right: 5%;" onclick="showPage('design4')">Khalid</div>
+        <div class="name-link" style="top: 10%; left: 5%;" onclick="showPage('design5')">Mashael</div>
+        <div class="name-link" style="top: 40%; right: 5%;" onclick="showPage('design6')">Saleh</div>
+        <div class="name-link" style="top: 40%; left: 5%;" onclick="showPage('design7')">Norah</div>
+        <div class="name-link" style="top: 70%; right: 5%;" onclick="showPage('design8')">Saud</div>
+        <div class="name-link" style="top: 70%; left: 5%;" onclick="showPage('design9')">Abdulaziz</div>
+    </div>
+
+    <div id="design4" class="design-section">
+        <img src="design4.png" class="page-img">
+        <button class="btn-overlay back-btn" onclick="showPage('design3')">Back</button>
+    </div>
+
+    <div id="design5" class="design-section">
+        <img src="design5.png" class="page-img">
+        <button class="btn-overlay back-btn" onclick="showPage('design3')">Back</button>
+    </div>
+
+    <div id="design6" class="design-section">
+        <img src="design6.png" class="page-img">
+        <button class="btn-overlay back-btn" onclick="showPage('design3')">Back</button>
+    </div>
+
+    <div id="design7" class="design-section">
+        <img src="design7.png" class="page-img">
+        <button class="btn-overlay back-btn" onclick="showPage('design3')">Back</button>
+    </div>
+
+    <div id="design8" class="design-section">
+        <img src="design8.png" class="page-img">
+        <button class="btn-overlay back-btn" onclick="showPage('design3')">Back</button>
+    </div>
+
+    <div id="design9" class="design-section">
+        <img src="design9.png" class="page-img">
+        <button class="btn-overlay back-btn" onclick="showPage('design3')">Back</button>
+    </div>
+
+</div>
+
+<script>
+    function showPage(pageId) {
+        // إخفاء كل الأقسام
+        const sections = document.querySelectorAll('.design-section');
+        sections.forEach(sec => sec.classList.remove('active'));
+        
+        // إظهار القسم المطلوب
+        document.getElementById(pageId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
